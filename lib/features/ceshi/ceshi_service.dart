@@ -105,8 +105,8 @@ class CeshiService {
       throw CeshiLoginException(message);
     }
     final uuid = switch (body['user']) {
-      Map<String, dynamic> user when user['uuid'] is String =>
-        user['uuid'] as String,
+      Map<String, dynamic> user when user['token'] is String =>
+        user['token'] as String,
       _ => null,
     };
     if (uuid == null) {

@@ -33,7 +33,7 @@ void main() {
     final service = CeshiService(
       serviceFactory: () => _stubDio({
         'success': true,
-        'user': {'uuid': '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'},
+        'user': {'token': '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'},
       }),
     );
     return service
@@ -56,7 +56,7 @@ void main() {
     final service = CeshiService(
       serviceFactory: () => _stubDio({
         'success': true,
-        'user': {'uuid': 'u'},
+        'user': {'token': 'u'},
       }),
     );
     return service
