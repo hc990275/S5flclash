@@ -4036,4 +4036,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同一字段的条件满足其一即可，不同字段的都要满足。';
+
+  @override
+  String get ceshiLogin => 'CESHI 账号';
+
+  @override
+  String get ceshiAccountSection => '账号';
+
+  @override
+  String get ceshiBaseUrl => '订阅服务器';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => '密码';
+
+  @override
+  String get ceshiLoginFailed => '登录失败';
+
+  @override
+  String get ceshiProfileImported => '配置已导入';
+
+  @override
+  String get ceshiBaseUrlInvalid => '订阅服务器地址无效';
 }

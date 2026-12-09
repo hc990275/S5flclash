@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -12,7 +15,6 @@ import 'package:fl_clash/views/hotkey.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'config/advanced.dart';
 import 'developer.dart';
 import 'disclaimer.dart';
@@ -71,6 +73,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
         const _BackupItem(),
         const _AdvancedConfigItem(),
         const _GeneralItem(),
+        const _CeshiLoginItem(),
       ],
     );
   }
@@ -109,6 +112,26 @@ class _ToolViewState extends ConsumerState<ToolsView> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CeshiLoginItem extends ConsumerWidget {
+  const _CeshiLoginItem();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListItem(
+      leading: const GlyphIcon(AppGlyphs.account),
+      title: Text(context.appLocalizations.ceshiLogin),
+      onTap: () {
+        unawaited(
+          showFormSheet<void>(
+            context: context,
+            builder: (_) => const CeshiLoginForm(),
+          ),
+        );
+      },
     );
   }
 }

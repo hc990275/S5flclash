@@ -1421,5 +1421,13 @@
       }
     }
   },
-  "httpConditionTip": "Conditions on one field match any of them, on different fields all."
+  "httpConditionTip": "Conditions on one field match any of them, on different fields all.",
+  "ceshiLogin": "CESHI Account",
+  "ceshiAccountSection": "Account",
+  "ceshiBaseUrl": "Subscription server",
+  "ceshiBaseUrlInvalid": "Invalid subscription server address",
+  "ceshiTgid": "TGID",
+  "ceshiPassword": "Password",
+  "ceshiLoginFailed": "Login failed",
+  "ceshiProfileImported": "Profile imported"
 }

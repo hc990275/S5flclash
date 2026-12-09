@@ -4083,4 +4083,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同じフィールドの条件はいずれか一つ、異なるフィールドの条件はすべてに一致します。';
+
+  @override
+  String get ceshiLogin => 'CESHI アカウント';
+
+  @override
+  String get ceshiAccountSection => 'アカウント';
+
+  @override
+  String get ceshiBaseUrl => 'サブスクリプションサーバー';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => 'パスワード';
+
+  @override
+  String get ceshiLoginFailed => 'ログインに失敗しました';
+
+  @override
+  String get ceshiProfileImported => 'プロファイルを取り込みました';
+
+  @override
+  String get ceshiBaseUrlInvalid => 'サブスクリプションサーバーのアドレスが無効です';
 }

@@ -4161,4 +4161,28 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get httpConditionTip =>
       '같은 필드의 조건은 하나만 맞으면 되고, 다른 필드의 조건은 모두 맞아야 합니다.';
+
+  @override
+  String get ceshiLogin => 'CESHI 계정';
+
+  @override
+  String get ceshiAccountSection => '계정';
+
+  @override
+  String get ceshiBaseUrl => '구독 서버';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => '비밀번호';
+
+  @override
+  String get ceshiLoginFailed => '로그인 실패';
+
+  @override
+  String get ceshiProfileImported => '프로필 가져오기 완료';
+
+  @override
+  String get ceshiBaseUrlInvalid => '구독 서버 주소가 잘못되었습니다';
 }

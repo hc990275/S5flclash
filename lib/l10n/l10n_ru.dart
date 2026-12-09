@@ -4285,4 +4285,28 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Условия по одному полю объединяются через «или», по разным полям — через «и».';
+
+  @override
+  String get ceshiLogin => 'Аккаунт CESHI';
+
+  @override
+  String get ceshiAccountSection => 'Аккаунт';
+
+  @override
+  String get ceshiBaseUrl => 'Сервер подписки';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => 'Пароль';
+
+  @override
+  String get ceshiLoginFailed => 'Ошибка входа';
+
+  @override
+  String get ceshiProfileImported => 'Профиль импортирован';
+
+  @override
+  String get ceshiBaseUrlInvalid => 'Неверный адрес сервера подписки';
 }

@@ -1235,5 +1235,13 @@
   "selectHttpRequestHint": "Aquí aparecerán su solicitud, su respuesta y sus tiempos",
   "httpConditionShows": "Solicitudes mostradas: {count}",
   "httpConditionValuesIn": "{field} en la lista",
-  "httpConditionTip": "Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas."
+  "httpConditionTip": "Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.",
+  "ceshiLogin": "Cuenta CESHI",
+  "ceshiAccountSection": "Cuenta",
+  "ceshiBaseUrl": "Servidor de suscripción",
+  "ceshiTgid": "TGID",
+  "ceshiPassword": "Contraseña",
+  "ceshiLoginFailed": "Error de inicio de sesión",
+  "ceshiProfileImported": "Perfil importado",
+  "ceshiBaseUrlInvalid": "La dirección del servidor de suscripción no es válida"
 }

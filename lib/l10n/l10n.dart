@@ -72,6 +72,54 @@ abstract class AppLocalizations {
 
   final String localeName;
 
+  /// No description provided for @ceshiLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'CESHI Account'**
+  String get ceshiLogin;
+
+  /// No description provided for @ceshiAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get ceshiAccountSection;
+
+  /// No description provided for @ceshiBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription server'**
+  String get ceshiBaseUrl;
+
+  /// No description provided for @ceshiTgid.
+  ///
+  /// In en, this message translates to:
+  /// **'TGID'**
+  String get ceshiTgid;
+
+  /// No description provided for @ceshiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get ceshiPassword;
+
+  /// No description provided for @ceshiLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed'**
+  String get ceshiLoginFailed;
+
+  /// No description provided for @ceshiProfileImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile imported'**
+  String get ceshiProfileImported;
+
+  /// No description provided for @ceshiBaseUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid subscription server address'**
+  String get ceshiBaseUrlInvalid;
+
   static AppLocalizations of(BuildContext context) {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }

@@ -1235,5 +1235,13 @@
   "selectHttpRequestHint": "这里会显示它的请求、响应和耗时",
   "httpConditionShows": "将筛出 {count} 个请求",
   "httpConditionValuesIn": "当前请求里的{field}",
-  "httpConditionTip": "同一字段的条件满足其一即可，不同字段的都要满足。"
+  "httpConditionTip": "同一字段的条件满足其一即可，不同字段的都要满足。",
+  "ceshiLogin": "CESHI 账号",
+  "ceshiAccountSection": "账号",
+  "ceshiBaseUrl": "订阅服务器",
+  "ceshiTgid": "TGID",
+  "ceshiPassword": "密码",
+  "ceshiLoginFailed": "登录失败",
+  "ceshiProfileImported": "配置已导入",
+  "ceshiBaseUrlInvalid": "订阅服务器地址无效"
 }

@@ -4288,4 +4288,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Conditions on one field match any of them, on different fields all.';
+
+  @override
+  String get ceshiLogin => 'CESHI Account';
+
+  @override
+  String get ceshiAccountSection => 'Account';
+
+  @override
+  String get ceshiBaseUrl => 'Subscription server';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => 'Password';
+
+  @override
+  String get ceshiLoginFailed => 'Login failed';
+
+  @override
+  String get ceshiProfileImported => 'Profile imported';
+
+  @override
+  String get ceshiBaseUrlInvalid => 'Invalid subscription server address';
 }

@@ -1235,5 +1235,13 @@
   "selectHttpRequestHint": "Здесь появятся запрос, ответ и время",
   "httpConditionShows": "Останется запросов: {count}",
   "httpConditionValuesIn": "{field} в списке",
-  "httpConditionTip": "Условия по одному полю объединяются через «или», по разным полям — через «и»."
+  "httpConditionTip": "Условия по одному полю объединяются через «или», по разным полям — через «и».",
+  "ceshiLogin": "Аккаунт CESHI",
+  "ceshiAccountSection": "Аккаунт",
+  "ceshiBaseUrl": "Сервер подписки",
+  "ceshiTgid": "TGID",
+  "ceshiPassword": "Пароль",
+  "ceshiLoginFailed": "Ошибка входа",
+  "ceshiProfileImported": "Профиль импортирован",
+  "ceshiBaseUrlInvalid": "Неверный адрес сервера подписки"
 }

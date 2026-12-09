@@ -61,6 +61,18 @@ class Preferences {
     await preferences?.setString('sharedState', json.encode(shareState));
   }
 
+  /// The ceshi base url and tgid the user last logged in with; the password
+  /// is not kept. Reads return `null` when unset.
+  Future<String?> getString(String key) async {
+    final preferences = await _store.value;
+    return preferences?.getString(key);
+  }
+
+  Future<void> setString(String key, String value) async {
+    final preferences = await _store.value;
+    await preferences?.setString(key, value);
+  }
+
   /// The md5 of the config.yaml the Core last accepted, which is also what
   /// the Android service applies when it starts without Flutter.
   Future<String?> getAppliedConfigMd5() async {

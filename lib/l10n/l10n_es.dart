@@ -4335,4 +4335,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.';
+
+  @override
+  String get ceshiLogin => 'Cuenta CESHI';
+
+  @override
+  String get ceshiAccountSection => 'Cuenta';
+
+  @override
+  String get ceshiBaseUrl => 'Servidor de suscripción';
+
+  @override
+  String get ceshiTgid => 'TGID';
+
+  @override
+  String get ceshiPassword => 'Contraseña';
+
+  @override
+  String get ceshiLoginFailed => 'Error de inicio de sesión';
+
+  @override
+  String get ceshiProfileImported => 'Perfil importado';
+
+  @override
+  String get ceshiBaseUrlInvalid => 'La dirección del servidor de suscripción no es válida';
 }
