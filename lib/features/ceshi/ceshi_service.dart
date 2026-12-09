@@ -75,8 +75,20 @@ class CeshiService {
       if (status == 429) {
         throw const CeshiLoginException('登录尝试过多，请稍后再试');
       }
-      if (status == 401) {
+      if (status == 401 || status == 403) {
+        final body = exception.response?.data;
+        if (body is Map && body['error'] is String &&
+            (body['error'] as String).isNotEmpty) {
+          throw CeshiLoginException(body['error'] as String);
+        }
         throw const CeshiLoginException('TGID 或密码错误');
+      }
+      if (status != null && status >= 400) {
+        final body = exception.response?.data;
+        if (body is Map && body['error'] is String &&
+            (body['error'] as String).isNotEmpty) {
+          throw CeshiLoginException(body['error'] as String);
+        }
       }
       throw CeshiLoginException(_connectionFailureOf(exception));
     }
