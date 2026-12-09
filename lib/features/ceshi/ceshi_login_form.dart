@@ -70,14 +70,12 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
   @override
   void dispose() {
     if (_controllersReady) {
-      for (final controller in [
-        _baseUrlController,
-        _tgidController,
-        _passwordController,
-      ]) {
-        controller.removeListener(_notifyIfRelevant);
-        controller.dispose();
-      }
+      _baseUrlController.removeListener(_notifyIfRelevant);
+      _baseUrlController.dispose();
+      _tgidController.removeListener(_notifyIfRelevant);
+      _tgidController.dispose();
+      _passwordController.removeListener(_notifyIfRelevant);
+      _passwordController.dispose();
     }
     super.dispose();
   }
