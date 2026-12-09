@@ -514,7 +514,7 @@ jobs:
   upload:
     permissions:
       contents: write
-    needs: [ version, build, dart, plugins, go, android, rust, windows-helper-test ]
+    needs: [ version, build, plugins, go, android, rust, windows-helper-test ]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
