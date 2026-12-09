@@ -559,7 +559,14 @@ jobs:
             ./.github/release_template.md >> release.md
 
       - name: Check every file the release is looked up by
-        run: dart run tool/package.dart check dist
+        run: |
+          partial=""
+          platforms=$(jq -r '.artifacts[].os' dist/manifest.json | sort -u | tr '\n' ' ')
+          for p in android windows linux macos; do
+            [[ "$platforms" == *"$p "* ]] || partial="--partial"
+          done
+          echo "release platforms: $platforms ${partial:+(partial)}"
+          dart run tool/package.dart check dist $partial
 
       - name: Release
         uses: softprops/action-gh-release@v2

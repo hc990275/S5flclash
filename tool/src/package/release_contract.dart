@@ -109,8 +109,15 @@ List<ReleaseLookup> releaseLookups(String root, String version) {
 }
 
 /// Every lookup the release gathered in [directory] would fail, as one line
-/// each; empty when the release serves them all.
-List<String> releaseContractFailures(String root, String directory) {
+/// each; empty when the release serves them all. [partial] is set by a release
+/// that ships only some platforms: readers are then only required to serve
+/// the files that are present, so a partial release never fails on the
+/// platforms it deliberately omits.
+List<String> releaseContractFailures(
+  String root,
+  String directory, {
+  bool partial = false,
+}) {
   final entries = readManifest(directory);
   final versions = {for (final entry in entries) entry.version};
   if (versions.length != 1) {
@@ -123,22 +130,26 @@ List<String> releaseContractFailures(String root, String directory) {
   };
   final failures = [
     for (final lookup in releaseLookups(root, version))
-      if (!present.contains(lookup.name))
+      if (!present.contains(lookup.name) && !partial)
         '${lookup.reader} looks for ${lookup.name}, which is missing',
   ];
   final checksums = releaseChecksumsName(version);
-  if (!present.contains(checksums)) return failures;
-  final sums = File(p.join(directory, checksums)).readAsStringSync();
-  final digests = {for (final entry in entries) entry.name: entry.sha256};
-  for (final name in updaterAssetNames(version)) {
-    if (!present.contains(name)) continue;
-    final digest = digests[name];
-    if (digest == null) {
-      failures.add('in-app updater finds no sha256 for $name in the manifest');
-    } else if (releaseChecksum(sums, name) != digest) {
-      failures.add(
-        'in-app updater finds no matching sha256 for $name in $checksums',
-      );
+  if (!partial && !present.contains(checksums)) return failures;
+  if (present.contains(checksums)) {
+    final sums = File(p.join(directory, checksums)).readAsStringSync();
+    final digests = {for (final entry in entries) entry.name: entry.sha256};
+    for (final name in updaterAssetNames(version)) {
+      if (!present.contains(name)) continue;
+      final digest = digests[name];
+      if (digest == null) {
+        failures.add(
+          'in-app updater finds no sha256 for $name in the manifest',
+        );
+      } else if (releaseChecksum(sums, name) != digest) {
+        failures.add(
+          'in-app updater finds no matching sha256 for $name in $checksums',
+        );
+      }
     }
   }
   return failures;

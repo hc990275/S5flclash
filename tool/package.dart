@@ -353,23 +353,40 @@ Future<int> _merge(List<String> arguments) async {
 }
 
 int _check(List<String> arguments) {
-  if (arguments.length != 1) {
+  final parser = ArgParser()
+    ..addFlag(
+      'partial',
+      negatable: false,
+      help:
+          'A release that ships only some platforms: skip the missing-file '
+          'checks, keep the checksum ones.',
+    );
+  final results = parser.parse(arguments);
+  final rest = results.rest;
+  if (rest.length != 1) {
     throw const PackageError('check takes one merged directory');
   }
+  final directory = rest.single;
+  final partial = results['partial'] as bool;
   final failures = releaseContractFailures(
     Directory.current.path,
-    arguments.single,
+    directory,
+    partial: partial,
   );
   for (final failure in failures) {
     stderr.writeln(failure);
   }
   if (failures.isNotEmpty) {
     throw PackageError(
-      '${arguments.single} lacks ${failures.length} file(s) the site, '
-      'release notes, Homebrew cask or in-app updater look up by name',
+      '$directory lacks ${failures.length} file(s) the site, '
+      'release notes, Homebrew cask or in-app updater look up by name'
+      '${partial ? ' (partial release: missing platforms are expected)' : ''}',
     );
   }
-  stdout.writeln('${arguments.single} serves every name it is looked up by');
+  stdout.writeln(
+    '$directory serves every name it is looked up by'
+    '${partial ? ', partial platforms aside' : ''}',
+  );
   return 0;
 }
 

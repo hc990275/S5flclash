@@ -16,16 +16,14 @@ const _version = '0.9.5';
 String _read(String relative) =>
     File(p.join(Directory.current.path, relative)).readAsStringSync();
 
-/// Packages every row of the release matrix in build.yaml the way CI does,
-/// with each file holding its own name, and merges them into [directory].
-Future<void> _writeRelease(String directory) async {
-  final workflow = loadYaml(_read('.github/workflows/build.yaml')) as YamlMap;
-  final rows =
-      (((workflow['jobs'] as YamlMap)['build'] as YamlMap)['strategy']
-              as YamlMap)['matrix']['include']
-          as YamlList;
+/// Packages every row of [rows] the way CI does, with each file holding its
+/// own name, and merges them into [directory].
+Future<void> _writeRelease(
+  String directory,
+  List<Map<String, String?>> rows,
+) async {
   final entries = <ManifestEntry>[];
-  for (final row in rows.cast<YamlMap>()) {
+  for (final row in rows) {
     final os = ReleaseOs.values.byName(row['platform'] as String);
     final context = PackageContext(
       root: Directory.current.path,
@@ -60,6 +58,37 @@ Future<void> _writeRelease(String directory) async {
     }
   }
   writeManifest(directory, entries);
+}
+
+/// Every platform and architecture a complete release ships, kept here rather
+/// than read from build.yaml: the strict contract describes a full release, so
+/// the test must not silently relax when the live CI matrix is partial.
+const _fullMatrix = [
+  {'platform': 'android', 'arch': null},
+  {'platform': 'windows', 'arch': 'amd64'},
+  {'platform': 'linux', 'arch': 'amd64'},
+  {'platform': 'macos', 'arch': 'amd64'},
+  {'platform': 'macos', 'arch': 'arm64'},
+  {'platform': 'windows', 'arch': 'arm64'},
+  {'platform': 'linux', 'arch': 'arm64'},
+];
+
+/// The rows the live CI matrix in build.yaml actually packages right now; an
+/// android-only matrix yields a single row, so the group that builds from it
+/// exercises a partial release.
+List<Map<String, String?>> _matrixRows() {
+  final workflow = loadYaml(_read('.github/workflows/build.yaml')) as YamlMap;
+  final rows =
+      (((workflow['jobs'] as YamlMap)['build'] as YamlMap)['strategy']
+              as YamlMap)['matrix']['include']
+          as YamlList;
+  return [
+    for (final row in rows)
+      {
+        'platform': (row as YamlMap)['platform'] as String,
+        'arch': (row as YamlMap)['arch'] as String?,
+      },
+  ];
 }
 
 void main() {
@@ -140,20 +169,20 @@ void main() {
     );
   });
 
-  group('a release built by the CI matrix', () {
+  group('a complete release built by the full matrix', () {
     late Directory temp;
 
     setUp(() => temp = Directory.systemTemp.createTempSync('release_contract'));
     tearDown(() => temp.deleteSync(recursive: true));
 
     test('serves every name it is looked up by', () async {
-      await _writeRelease(temp.path);
+      await _writeRelease(temp.path, _fullMatrix);
 
       expect(releaseContractFailures(Directory.current.path, temp.path), []);
     });
 
     test('names each reader of a missing file', () async {
-      await _writeRelease(temp.path);
+      await _writeRelease(temp.path, _fullMatrix);
       File(
         p.join(temp.path, 'FlClash-0.9.5-windows-arm64-setup.exe'),
       ).deleteSync();
@@ -167,7 +196,7 @@ void main() {
     });
 
     test('catches a checksum file that misstates an installer', () async {
-      await _writeRelease(temp.path);
+      await _writeRelease(temp.path, _fullMatrix);
       final sums = File(p.join(temp.path, 'FlClash-0.9.5-SHA256SUMS'));
       sums.writeAsStringSync(
         sums
@@ -190,7 +219,7 @@ void main() {
 
     test('catches an installer left from an earlier run that neither list '
         'names', () async {
-      await _writeRelease(temp.path);
+      await _writeRelease(temp.path, _fullMatrix);
       const stale = 'FlClash-0.9.5-android-arm64.apk';
       writeManifest(temp.path, [
         for (final entry in readManifest(temp.path))
@@ -202,5 +231,41 @@ void main() {
         'in-app updater finds no sha256 for $stale in the manifest',
       ]);
     });
+  });
+
+  group('a partial release built by the live CI matrix', () {
+    late Directory temp;
+
+    setUp(() => temp = Directory.systemTemp.createTempSync('release_contract'));
+    tearDown(() => temp.deleteSync(recursive: true));
+
+    test(
+      'passes the partial check while the full check names its gaps',
+      () async {
+        final rows = _matrixRows();
+        await _writeRelease(temp.path, rows);
+
+        expect(
+          releaseContractFailures(
+            Directory.current.path,
+            temp.path,
+            partial: true,
+          ),
+          [],
+        );
+        if (!rows.map((row) => row['platform']).containsAll(const [
+          'windows',
+          'linux',
+          'macos',
+        ])) {
+          final failures = releaseContractFailures(
+            Directory.current.path,
+            temp.path,
+          );
+          expect(failures, isNotEmpty);
+          expect(failures, everyElement(contains('which is missing')));
+        }
+      },
+    );
   });
 }
