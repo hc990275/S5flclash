@@ -73,12 +73,13 @@ void main() {
     );
     return service
         .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
-        .then((_) => fail('expected a login failure'))
-        .catchError((Object e) {
-          expect(e, isA<CeshiLoginException>());
-          expect((e as CeshiLoginException).message, '登录失败');
-          return e;
-        });
+        .then(
+          (_) => fail('expected a login failure'),
+          onError: (Object e) {
+            expect(e, isA<CeshiLoginException>());
+            expect((e as CeshiLoginException).message, '登录失败');
+          },
+        );
   });
 
   test('login surfaces the backend error text', () {
@@ -87,11 +88,13 @@ void main() {
     );
     return service
         .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
-        .catchError((Object e) {
-          expect(e, isA<CeshiLoginException>());
-          expect((e as CeshiLoginException).message, 'TGID 或密码错误');
-          return e;
-        });
+        .then(
+          (_) => fail('expected a login failure'),
+          onError: (Object e) {
+            expect(e, isA<CeshiLoginException>());
+            expect((e as CeshiLoginException).message, 'TGID 或密码错误');
+          },
+        );
   });
 
   test('an invalid base throws before any request', () {
@@ -100,12 +103,13 @@ void main() {
     );
     return service
         .login(baseUrl: 'not a url', tgid: '1', password: 'x')
-        .then((_) => fail('expected a login failure'))
-        .catchError((Object e) {
-          expect(e, isA<CeshiLoginException>());
-          expect((e as CeshiLoginException).message, '订阅服务器地址无效');
-          return e;
-        });
+        .then(
+          (_) => fail('expected a login failure'),
+          onError: (Object e) {
+            expect(e, isA<CeshiLoginException>());
+            expect((e as CeshiLoginException).message, '订阅服务器地址无效');
+          },
+        );
   });
 
   test('the subscription link is empty without a base', () {
