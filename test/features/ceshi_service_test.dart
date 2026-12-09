@@ -77,6 +77,7 @@ void main() {
         .catchError((Object e) {
           expect(e, isA<CeshiLoginException>());
           expect((e as CeshiLoginException).message, '登录失败');
+          return e;
         });
   });
 
@@ -89,6 +90,7 @@ void main() {
         .catchError((Object e) {
           expect(e, isA<CeshiLoginException>());
           expect((e as CeshiLoginException).message, 'TGID 或密码错误');
+          return e;
         });
   });
 
@@ -102,6 +104,7 @@ void main() {
         .catchError((Object e) {
           expect(e, isA<CeshiLoginException>());
           expect((e as CeshiLoginException).message, '订阅服务器地址无效');
+          return e;
         });
   });
 

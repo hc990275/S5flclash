@@ -60,7 +60,7 @@ class CeshiService {
   }) async {
     final base = _normalizedBase(baseUrl);
     final dio = _serviceFactory();
-    var response;
+    late final Response<dynamic> response;
     try {
       response = await dio.postUri<dynamic>(
         base.resolve(_loginPath),
@@ -110,14 +110,14 @@ class CeshiService {
         uri.host.isEmpty) {
       throw const CeshiLoginException('订阅服务器地址无效');
     }
-    var path = uri.hasPath ? uri.path : '';
+    var path = uri.path.isNotEmpty ? uri.path : '';
     if (path.endsWith('/')) {
       path = path.substring(0, path.length - 1);
     }
     return Uri(
       scheme: uri.scheme,
       host: uri.host,
-      port: uri.hasPort ? uri.port : -1,
+      port: uri.port == -1 ? -1 : uri.port,
       path: path,
     );
   }

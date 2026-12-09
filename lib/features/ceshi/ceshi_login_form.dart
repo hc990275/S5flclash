@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/ceshi/ceshi_service.dart';
 import 'package:fl_clash/features/form/form.dart';
 import 'package:fl_clash/l10n/l10n.dart';
@@ -81,7 +82,7 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
     super.dispose();
   }
 
-  ({String message, int field})? _issue(AppLocalizations appLocalizations) {
+  ({String message, _Field field})? _issue(AppLocalizations appLocalizations) {
     final baseUrl = _baseUrlController.text.trim();
     if (baseUrl.isEmpty || !baseUrl.isUrl) {
       return (
@@ -151,11 +152,7 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
     } catch (error) {
       if (!mounted) return;
       final appLocalizations = currentAppLocalizations;
-      setState(
-        () => _error =
-            userFacingErrorMessage(error, appLocalizations) ??
-            appLocalizations.ceshiLoginFailed,
-      );
+      setState(() => _error = userFacingErrorMessage(error, appLocalizations));
     } finally {
       if (mounted) {
         setState(() => _saving = false);
