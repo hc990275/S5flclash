@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/ceshi/ceshi.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -77,6 +78,21 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
           : appLocalizations.dashboard,
       actions: [
         if (!editing) const LiveStatusButton(),
+        if (!editing)
+          AppBarActionButton(
+            data: IconButtonData(
+              glyph: AppGlyphs.account,
+              tooltip: 'S5 Login',
+              onPressed: () {
+                unawaited(
+                  showFormSheet<void>(
+                    context: context,
+                    builder: (_) => const CeshiLoginForm(),
+                  ),
+                );
+              },
+            ),
+          ),
         if (editable && !editing)
           AppBarActionButton(
             data: IconButtonData(

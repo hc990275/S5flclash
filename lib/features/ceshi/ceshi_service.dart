@@ -69,10 +69,7 @@ class CeshiService {
         options: Options(
           contentType: Headers.jsonContentType,
           responseType: ResponseType.json,
-          headers: {
-            'Origin': baseUrl,
-            'Referer': '$baseUrl/',
-          },
+          headers: {'Origin': baseUrl, 'Referer': '$baseUrl/'},
         ),
       );
     } on DioException catch (exception) {
@@ -82,7 +79,8 @@ class CeshiService {
       }
       if (status == 401 || status == 403) {
         final body = exception.response?.data;
-        if (body is Map && body['error'] is String &&
+        if (body is Map &&
+            body['error'] is String &&
             (body['error'] as String).isNotEmpty) {
           throw CeshiLoginException(body['error'] as String);
         }
@@ -90,7 +88,8 @@ class CeshiService {
       }
       if (status != null && status >= 400) {
         final body = exception.response?.data;
-        if (body is Map && body['error'] is String &&
+        if (body is Map &&
+            body['error'] is String &&
             (body['error'] as String).isNotEmpty) {
           throw CeshiLoginException(body['error'] as String);
         }
