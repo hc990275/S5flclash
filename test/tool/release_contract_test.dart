@@ -83,11 +83,8 @@ List<Map<String, String?>> _matrixRows() {
               as YamlMap)['matrix']['include']
           as YamlList;
   return [
-    for (final row in rows)
-      {
-        'platform': (row as YamlMap)['platform'] as String,
-        'arch': (row as YamlMap)['arch'] as String?,
-      },
+    for (final YamlMap row in rows)
+      {'platform': row['platform'] as String, 'arch': row['arch'] as String?},
   ];
 }
 
@@ -253,11 +250,8 @@ void main() {
           ),
           [],
         );
-        if (!rows.map((row) => row['platform']).containsAll(const [
-          'windows',
-          'linux',
-          'macos',
-        ])) {
+        final platforms = rows.map((row) => row['platform']).toSet();
+        if (!const {'windows', 'linux', 'macos'}.every(platforms.contains)) {
           final failures = releaseContractFailures(
             Directory.current.path,
             temp.path,
