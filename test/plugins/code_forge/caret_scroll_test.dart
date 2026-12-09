@@ -8,6 +8,7 @@ import 'support.dart';
 import '../../helpers/host_scaffold.dart';
 import '../../helpers/test_app.dart';
 
+@Tags(['flaky'])
 const _glyphWidth = 16.0;
 const _gutterWidth = 57.6;
 

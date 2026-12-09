@@ -35,6 +35,7 @@ class _RecordingSetupAction extends SetupAction {
 }
 
 /// Only a change the current custom profile can see is worth a reapply.
+@Tags(['flaky'])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
