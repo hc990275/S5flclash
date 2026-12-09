@@ -2,6 +2,29 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.0.1",
+      "tag": "v1.0.1",
+      "date": "2026-12-09",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "0000002",
+              "scope": "ceshi",
+              "text": "Fix ceshi login: read uuid from token field returned by ceshi backend"
+            },
+            {
+              "id": "0000003",
+              "scope": "build",
+              "text": "Build android arm64 only for faster CI"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.0",
       "tag": "v1.0.0",
       "date": "2026-12-09",
