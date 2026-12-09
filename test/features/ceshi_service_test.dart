@@ -67,49 +67,48 @@ void main() {
         });
   });
 
-  test('login rejects a missing uuid', () {
+  test('login rejects a missing uuid', () async {
     final service = CeshiService(
       serviceFactory: () => _stubDio({'success': true, 'user': {}}),
     );
-    return service
-        .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
-        .then(
-          (_) => fail('expected a login failure'),
-          onError: (Object e) {
-            expect(e, isA<CeshiLoginException>());
-            expect((e as CeshiLoginException).message, '登录失败');
-          },
-        );
+    try {
+      await service.login(
+        baseUrl: 'https://web.995677.xyz',
+        tgid: '1',
+        password: 'x',
+      );
+      fail('expected a login failure');
+    } on CeshiLoginException catch (e) {
+      expect(e.message, '登录失败');
+    }
   });
 
-  test('login surfaces the backend error text', () {
+  test('login surfaces the backend error text', () async {
     final service = CeshiService(
       serviceFactory: () => _stubDio({'success': false, 'error': 'TGID 或密码错误'}),
     );
-    return service
-        .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
-        .then(
-          (_) => fail('expected a login failure'),
-          onError: (Object e) {
-            expect(e, isA<CeshiLoginException>());
-            expect((e as CeshiLoginException).message, 'TGID 或密码错误');
-          },
-        );
+    try {
+      await service.login(
+        baseUrl: 'https://web.995677.xyz',
+        tgid: '1',
+        password: 'x',
+      );
+      fail('expected a login failure');
+    } on CeshiLoginException catch (e) {
+      expect(e.message, 'TGID 或密码错误');
+    }
   });
 
-  test('an invalid base throws before any request', () {
+  test('an invalid base throws before any request', () async {
     final service = CeshiService(
       serviceFactory: () => _stubDio({'success': true}),
     );
-    return service
-        .login(baseUrl: 'not a url', tgid: '1', password: 'x')
-        .then(
-          (_) => fail('expected a login failure'),
-          onError: (Object e) {
-            expect(e, isA<CeshiLoginException>());
-            expect((e as CeshiLoginException).message, '订阅服务器地址无效');
-          },
-        );
+    try {
+      await service.login(baseUrl: 'not a url', tgid: '1', password: 'x');
+      fail('expected a login failure');
+    } on CeshiLoginException catch (e) {
+      expect(e.message, '订阅服务器地址无效');
+    }
   });
 
   test('the subscription link is empty without a base', () {
