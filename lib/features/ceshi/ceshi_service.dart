@@ -62,12 +62,17 @@ class CeshiService {
     final dio = _serviceFactory();
     late final Response<dynamic> response;
     try {
+      final baseUrl = base.toString();
       response = await dio.postUri<dynamic>(
         base.resolve(_loginPath),
         data: {_usernameKey: tgid.trim(), 'password': password},
         options: Options(
           contentType: Headers.jsonContentType,
           responseType: ResponseType.json,
+          headers: {
+            'Origin': baseUrl,
+            'Referer': '$baseUrl/',
+          },
         ),
       );
     } on DioException catch (exception) {
