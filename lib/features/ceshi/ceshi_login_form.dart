@@ -137,10 +137,7 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
         tag: LoadingTag.profiles,
         () => ref
             .read(profilesActionProvider.notifier)
-            .addProfileFromLink(
-              account.subscriptionUrl,
-              label: 'ceshi-$tgid',
-            ),
+            .addProfileFromLink(account.subscriptionUrl, label: 'ceshi-$tgid'),
         title: appLocalizations.addProfile,
       );
       if (!mounted) {
@@ -156,8 +153,8 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
       final appLocalizations = currentAppLocalizations;
       setState(
         () => _error =
-            userFacingErrorMessage(error, appLocalizations)
-                ?? appLocalizations.ceshiLoginFailed,
+            userFacingErrorMessage(error, appLocalizations) ??
+            appLocalizations.ceshiLoginFailed,
       );
     } finally {
       if (mounted) {
@@ -204,7 +201,9 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
                 hintText: appLocalizations.ceshiTgid,
                 textInputAction: TextInputAction.next,
                 autocorrect: false,
-                inputFormatters: TextInputLimits.limit(TextInputLimits.userName),
+                inputFormatters: TextInputLimits.limit(
+                  TextInputLimits.userName,
+                ),
                 onChanged: (_) {},
               ),
             ),
@@ -215,7 +214,9 @@ class _CeshiLoginFormState extends ConsumerState<CeshiLoginForm> {
                 controller: _passwordController,
                 hintText: appLocalizations.required,
                 textInputAction: TextInputAction.done,
-                inputFormatters: TextInputLimits.limit(TextInputLimits.password),
+                inputFormatters: TextInputLimits.limit(
+                  TextInputLimits.password,
+                ),
                 onChanged: (_) {},
                 onFieldSubmitted: (_) => _handleSubmit(),
               ),

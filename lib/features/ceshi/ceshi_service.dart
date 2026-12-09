@@ -28,8 +28,9 @@ final class CeshiAccount {
     if (base.isEmpty) {
       return '';
     }
-    final normalized =
-        base.endsWith('/') ? base.substring(0, base.length - 1) : base;
+    final normalized = base.endsWith('/')
+        ? base.substring(0, base.length - 1)
+        : base;
     return '$normalized/sub?token=$uuid';
   }
 }
@@ -72,9 +73,7 @@ class CeshiService {
     } on DioException catch (exception) {
       final status = exception.response?.statusCode;
       if (status == 429) {
-        throw const CeshiLoginException(
-          '登录尝试过多，请稍后再试',
-        );
+        throw const CeshiLoginException('登录尝试过多，请稍后再试');
       }
       if (status == 401) {
         throw const CeshiLoginException('TGID 或密码错误');
@@ -128,8 +127,7 @@ class CeshiService {
     return switch (type) {
       DioExceptionType.connectionTimeout ||
       DioExceptionType.receiveTimeout ||
-      DioExceptionType.sendTimeout =>
-        '连接超时',
+      DioExceptionType.sendTimeout => '连接超时',
       DioExceptionType.connectionError => '连接失败',
       DioExceptionType.badCertificate => '证书校验失败',
       DioExceptionType.cancel => '请求已取消',

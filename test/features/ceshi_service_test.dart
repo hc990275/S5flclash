@@ -12,10 +12,9 @@ Dio _stubDio(Map<String, dynamic> response, {Object? error}) {
           DioException(
             requestOptions: options,
             error: error,
-            response: error is DioException ? null : Response(
-              requestOptions: options,
-              statusCode: 401,
-            ),
+            response: error is DioException
+                ? null
+                : Response(requestOptions: options, statusCode: 401),
           ),
         );
       } else {
@@ -32,12 +31,10 @@ Dio _stubDio(Map<String, dynamic> response, {Object? error}) {
 void main() {
   test('login reads the uuid and builds the personal subscription link', () {
     final service = CeshiService(
-      serviceFactory: () => _stubDio(
-        {
-          'success': true,
-          'user': {'uuid': '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'},
-        },
-      ),
+      serviceFactory: () => _stubDio({
+        'success': true,
+        'user': {'uuid': '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'},
+      }),
     );
     return service
         .login(
@@ -46,32 +43,28 @@ void main() {
           password: 'secret',
         )
         .then((account) {
-      expect(account.tgid, '123456789');
-      expect(
-        account.subscriptionUrl,
-        'https://web.995677.xyz/sub?token=0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
-      );
-      expect(account.subscriptionBase, 'https://web.995677.xyz');
-    });
+          expect(account.tgid, '123456789');
+          expect(
+            account.subscriptionUrl,
+            'https://web.995677.xyz/sub?token=0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
+          );
+          expect(account.subscriptionBase, 'https://web.995677.xyz');
+        });
   });
 
   test('login strips a trailing slash from the base', () {
     final service = CeshiService(
-      serviceFactory: () => _stubDio({'success': true, 'user': {'uuid': 'u'}}),
+      serviceFactory: () => _stubDio({
+        'success': true,
+        'user': {'uuid': 'u'},
+      }),
     );
     return service
-        .login(
-          baseUrl: 'https://web.995677.xyz/',
-          tgid: '1',
-          password: 'x',
-        )
+        .login(baseUrl: 'https://web.995677.xyz/', tgid: '1', password: 'x')
         .then((account) {
-      expect(account.subscriptionBase, 'https://web.995677.xyz');
-      expect(
-        account.subscriptionUrl,
-        'https://web.995677.xyz/sub?token=u',
-      );
-    });
+          expect(account.subscriptionBase, 'https://web.995677.xyz');
+          expect(account.subscriptionUrl, 'https://web.995677.xyz/sub?token=u');
+        });
   });
 
   test('login rejects a missing uuid', () {
@@ -82,9 +75,9 @@ void main() {
         .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
         .then((_) => fail('expected a login failure'))
         .catchError((Object e) {
-      expect(e, isA<CeshiLoginException>());
-      expect((e as CeshiLoginException).message, '登录失败');
-    });
+          expect(e, isA<CeshiLoginException>());
+          expect((e as CeshiLoginException).message, '登录失败');
+        });
   });
 
   test('login surfaces the backend error text', () {
@@ -94,9 +87,9 @@ void main() {
     return service
         .login(baseUrl: 'https://web.995677.xyz', tgid: '1', password: 'x')
         .catchError((Object e) {
-      expect(e, isA<CeshiLoginException>());
-      expect((e as CeshiLoginException).message, 'TGID 或密码错误');
-    });
+          expect(e, isA<CeshiLoginException>());
+          expect((e as CeshiLoginException).message, 'TGID 或密码错误');
+        });
   });
 
   test('an invalid base throws before any request', () {
@@ -107,17 +100,13 @@ void main() {
         .login(baseUrl: 'not a url', tgid: '1', password: 'x')
         .then((_) => fail('expected a login failure'))
         .catchError((Object e) {
-      expect(e, isA<CeshiLoginException>());
-      expect((e as CeshiLoginException).message, '订阅服务器地址无效');
-    });
+          expect(e, isA<CeshiLoginException>());
+          expect((e as CeshiLoginException).message, '订阅服务器地址无效');
+        });
   });
 
   test('the subscription link is empty without a base', () {
-    const account = CeshiAccount(
-      tgid: '1',
-      uuid: 'u',
-      subscriptionBase: '',
-    );
+    const account = CeshiAccount(tgid: '1', uuid: 'u', subscriptionBase: '');
     expect(account.subscriptionUrl, '');
   });
 }
