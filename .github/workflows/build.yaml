@@ -585,10 +585,10 @@ jobs:
 
       # After the packages, so a failed post holds none of them back.
       - name: Post to Telegram
+        if: env.TELEGRAM_BOT_TOKEN != ''
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: dart tool/publish.dart telegram "$TAG"
+        run: dart tool/publish.dart telegram "${{ github.ref_name }}"
 
       # Runs last, so a failed cleanup holds back no announcement or package.
       - name: Delete superseded prereleases
